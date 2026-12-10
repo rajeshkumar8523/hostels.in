@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Boys Hostels in Maisammaguda — Maisammaguda Hostels</title>
+<meta name="description" content="Browse verified Boys Hostels in Maisammaguda. Filter by college, price, room type and facilities." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['"Plus Jakarta Sans"','Inter','system-ui','sans-serif'] },
+        colors: {
+          navy: {50:'#f4f7fb',100:'#e6ecf5',200:'#c8d5e8',300:'#9db2d1',400:'#6b86b0',500:'#4a6794',600:'#39527a',700:'#2c4062',800:'#1d2d47',900:'#0e1b30',950:'#070f1d'},
+          brand:{50:'#eef3ff',100:'#dfe8ff',200:'#c4d3ff',300:'#9fb5ff',400:'#7a8ffc',500:'#5566f6',600:'#3f47e8',700:'#3336cd',800:'#2b2fa6',900:'#282e83'}
+        },
+        boxShadow: {
+          soft:'0 4px 24px -8px rgba(14,27,48,.14)',
+          card:'0 10px 40px -18px rgba(14,27,48,.28)',
+          glow:'0 18px 50px -20px rgba(63,71,232,.55)'
+        }
+      }
+    }
+  }
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<!-- Page-specific styles -->
+<link rel="stylesheet" href="boys.css" />
+</head>
+
+<body class="font-sans antialiased selection:bg-brand-100 selection:text-brand-800">
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<header id="navbar" class="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+
+      <a href="../index.html" class="flex items-center gap-2.5 shrink-0 group">
+        <span class="relative grid place-items-center w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-glow group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-bed text-[15px] lg:text-base"></i>
+          <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-white"></span>
+        </span>
+        <span class="leading-none">
+          <span class="block text-[17px] lg:text-lg font-extrabold tracking-tight text-navy-900">Maisammaguda</span>
+          <span class="block text-[11px] lg:text-xs font-bold tracking-[.18em] text-brand-600 uppercase">Hostels</span>
+        </span>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-1">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="./boys.html" class="nav-link nav-link-active" id="navBoys">Boys Hostels</a>
+        <a href="../Girls/girls.html" class="nav-link" id="navGirls">Girls Hostels</a>
+        
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="hidden xl:flex items-center gap-2" id="navActions"></div>
+
+      <div class="flex items-center gap-2 xl:hidden">
+        <button id="navLocBtn" class="hidden grid place-items-center w-10 h-10 rounded-xl text-emerald-600 hover:bg-emerald-50 transition" title="Location shared">
+          <i class="fa-solid fa-location-crosshairs"></i>
+        </button>
+        <button id="burger" class="grid place-items-center w-10 h-10 rounded-xl text-navy-800 hover:bg-slate-100 transition" aria-label="Menu" aria-expanded="false">
+          <i class="fa-solid fa-bars text-lg" id="burgerIcon"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <div class="px-4 py-4 space-y-1" id="mobileNavBody"></div>
+  </div>
+</header>
+
+<main>
+
+<!-- ═══════════════ PAGE HEADER ═══════════════ -->
+<section class="page-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="hostels.html">Hostels</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span id="crumbCurrent">Boys Hostels</span>
+    </nav>
+
+    <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span class="section-eyebrow" id="headerEyebrow" style="color:#3f47e8">Boys Hostels</span>
+        <h1 class="section-title" id="headerTitle">Boys Hostels in Maisammaguda</h1>
+        <p class="section-sub" id="headerSub">Safe &amp; comfortable stays for male students — verified and updated daily.</p>
+      </div>
+      <div class="hidden sm:flex items-center gap-3">
+        <button id="shareLocBtnHeader" class="share-loc-btn">
+          <i class="fa-solid fa-location-crosshairs"></i>
+          <span id="shareLocTextHeader">Share Location</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ STICKY SEARCH BAR ═══════════════ -->
+<div class="sticky-bar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+    <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center">
+
+      <div class="relative flex-1">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand-500 text-sm"></i>
+        <input id="listSearch" type="text" placeholder="Search by hostel name or college…"
+               class="list-search-input" />
+        <button id="clearSearch" class="hidden absolute right-3 top-1/2 -translate-y-1/2 grid place-items-center w-7 h-7 rounded-full hover:bg-slate-100 text-navy-400 transition">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+
+      <button id="openFilters" class="filter-drawer-btn lg:hidden">
+        <i class="fa-solid fa-sliders text-brand-600"></i>
+        Filters
+        <span id="filterCount" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-brand-600 text-white text-[10px] font-bold grid place-items-center"></span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1 sm:flex-none">
+          <select id="sortSelect" class="sort-select">
+            <option value="relevance">Sort: Relevance</option>
+            <option value="distance">Distance: Nearest First</option>
+            <option value="rating">Rating: High to Low</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+          <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-navy-300 text-xs pointer-events-none"></i>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200">
+          <button id="viewGrid" class="view-toggle active" aria-label="Grid view">
+            <i class="fa-solid fa-grip text-sm"></i>
+          </button>
+          <button id="viewList" class="view-toggle" aria-label="List view">
+            <i class="fa-solid fa-list text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="activeChips" class="hidden flex-wrap items-center gap-2 mt-3"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ RESULTS LAYOUT ═══════════════ -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
+  <div class="flex gap-6 lg:gap-8">
+
+    <!-- SIDEBAR (desktop) -->
+    <aside class="hidden lg:block w-[290px] shrink-0">
+      <div class="sticky top-44 max-h-[calc(100vh-12rem)] overflow-y-auto no-scrollbar pr-1 pb-4">
+        <div class="filter-panel">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="filter-panel-title">
+              <i class="fa-solid fa-sliders text-brand-600 text-sm"></i>Filters
+            </h3>
+            <button class="clearFilters text-xs font-bold text-brand-600 hover:text-brand-800">Clear all</button>
+          </div>
+          <div id="filtersDesktop"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RESULTS -->
+    <div class="flex-1 min-w-0">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 id="resultTitle" class="text-xl sm:text-2xl font-extrabold text-navy-900 tracking-tight">
+            Boys Hostels in Maisammaguda
+          </h2>
+          <p id="resultCount" class="text-sm text-navy-500 mt-1">Loading…</p>
+        </div>
+        <div id="distInfo" class="hidden text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 px-3 py-2 rounded-xl items-center gap-2">
+          <i class="fa-solid fa-location-crosshairs"></i>
+          <span id="distInfoText"></span>
+        </div>
+      </div>
+
+      <div id="resultsGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <h3 class="empty-title">No hostels matched your search</h3>
+        <p class="empty-desc">
+          Try removing a few filters, widening your price range, or searching a nearby college.
+        </p>
+        <button class="clearFilters empty-reset-btn">Reset All Filters</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 lg:pt-20 pb-10">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+
+      <div class="lg:col-span-2">
+        <a href="index.html" class="flex items-center gap-2.5">
+          <span class="grid place-items-center w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-glow">
+            <i class="fa-solid fa-bed"></i>
+          </span>
+          <span class="leading-none">
+            <span class="block text-lg font-extrabold text-white tracking-tight">Maisammaguda</span>
+            <span class="block text-xs font-bold tracking-[.18em] text-brand-400 uppercase">Hostels</span>
+          </span>
+        </a>
+        <p class="mt-5 text-sm text-slate-400 leading-relaxed max-w-sm">
+          Find affordable and comfortable accommodation in Maisammaguda. Verified Boys &amp; Girls hostels across every college — with zero brokerage.
+        </p>
+        <div class="flex items-center gap-2.5 mt-6">
+          <a href="#" class="footer-social"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer-social"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer-social"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="footer-social"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Explore</h4>
+        <ul class="footer-links">
+          <li><a href="hostels.html">All Hostels</a></li>
+          <li><a href="hostels.html?gender=Boys">Boys Hostels</a></li>
+          <li><a href="hostels.html?gender=Girls">Girls Hostels</a></li>
+          <li><a href="hostels.html">By College</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">For Owners</h4>
+        <ul class="footer-links">
+          <li><a href="add-hostel.html">List Your Hostel</a></li>
+          <li><a href="login.html">Owner Login</a></li>
+          <li><a href="owner-dashboard.html">Owner Dashboard</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Company</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-xs text-slate-500">© 2026 Maisammaguda Hostels. All Rights Reserved.</p>
+      <p class="text-xs text-slate-500">Made with <i class="fa-solid fa-heart text-rose-500"></i> in Maisammaguda, Hyderabad</p>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" class="back-top" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<div id="toasts" class="toasts"></div>
+
+<!-- ═══════════════ MOBILE FILTER DRAWER ═══════════════ -->
+<div id="drawerOverlay" class="drawer-overlay"></div>
+<aside id="filterDrawer" class="filter-drawer">
+  <div class="drawer-head">
+    <h3 class="flex items-center gap-2 font-extrabold text-navy-900">
+      <i class="fa-solid fa-sliders text-brand-600"></i>Filters
+    </h3>
+    <div class="flex items-center gap-2">
+      <button class="clearFilters text-xs font-bold text-brand-600">Clear all</button>
+      <button id="closeFilters" class="drawer-close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+  <div id="filtersMobile" class="drawer-body"></div>
+  <div class="drawer-foot">
+    <button id="applyFilters" class="drawer-apply">
+      Show <span id="drawerCount">0</span> Hostels
+    </button>
+  </div>
+</aside>
+
+<script src="boys.js"></script>
+</body>
+</html>

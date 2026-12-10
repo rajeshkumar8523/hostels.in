@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maisammaguda Hostels — Find Your Perfect Stay</title>
+  <meta name="description"
+    content="Verified Boys & Girls hostels in Maisammaguda. Compare price, facilities and contact owners directly — zero brokerage." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            navy: { 50: '#f4f7fb', 100: '#e6ecf5', 200: '#c8d5e8', 300: '#9db2d1', 400: '#6b86b0', 500: '#4a6794', 600: '#39527a', 700: '#2c4062', 800: '#1d2d47', 900: '#0e1b30', 950: '#070f1d' },
+            brand: { 50: '#eef3ff', 100: '#dfe8ff', 200: '#c4d3ff', 300: '#9fb5ff', 400: '#7a8ffc', 500: '#5566f6', 600: '#3f47e8', 700: '#3336cd', 800: '#2b2fa6', 900: '#282e83' }
+          },
+          boxShadow: {
+            soft: '0 4px 24px -8px rgba(14,27,48,.14)',
+            card: '0 10px 40px -18px rgba(14,27,48,.28)',
+            glow: '0 18px 50px -20px rgba(63,71,232,.55)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+
+<body class="font-sans antialiased selection:bg-brand-100 selection:text-brand-800">
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <header id="navbar" class="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0 group">
+          <span
+            class="relative grid place-items-center w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-glow group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-bed text-[15px] lg:text-base"></i>
+            <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-2 border-white"></span>
+          </span>
+          <span class="leading-none">
+            <span class="block text-[17px] lg:text-lg font-extrabold tracking-tight text-navy-900">Maisammaguda</span>
+            <span
+              class="block text-[11px] lg:text-xs font-bold tracking-[.18em] text-brand-600 uppercase">Hostels</span>
+          </span>
+        </a>
+
+        <nav class="hidden xl:flex items-center gap-1">
+          <a href="index.html" class="nav-link nav-link-active">Home</a>
+          <a href="./Boys/boys.html" class="nav-link">Boys Hostels</a>
+          <a href="./Girls/girls.html" class="nav-link">Girls Hostels</a>
+          
+          <a href="about.html" class="nav-link">About</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="hidden xl:flex items-center gap-2" id="navActions"></div>
+
+        <div class="flex items-center gap-2 xl:hidden">
+          <button id="navLocBtn"
+            class="hidden grid place-items-center w-10 h-10 rounded-xl text-emerald-600 hover:bg-emerald-50 transition"
+            title="Location shared">
+            <i class="fa-solid fa-location-crosshairs"></i>
+          </button>
+          <button id="burger"
+            class="grid place-items-center w-10 h-10 rounded-xl text-navy-800 hover:bg-slate-100 transition"
+            aria-label="Menu" aria-expanded="false">
+            <i class="fa-solid fa-bars text-lg" id="burgerIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="mobile-menu">
+      <div class="px-4 py-4 space-y-1" id="mobileNavBody"></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1800&q=70"
+        onerror="this.onerror=null;this.src='https://picsum.photos/seed/mmhero/1800/1000'"
+        alt="Modern student hostel room" class="hero-bg" />
+      <div class="hero-overlay"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+        <div class="max-w-3xl">
+          <span class="hero-badge">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            20+ Verified Boys &amp; Girls Hostels in Maisammaguda
+          </span>
+
+          <h1 class="hero-title">
+            Find a Hostel You'll<br class="hidden sm:block" />
+            <span class="hero-title-gradient">Love to Stay In</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Verified Boys &amp; Girls hostels across every college in Maisammaguda. Compare price, facilities and
+            distance — then contact the owner directly.
+          </p>
+
+          <div id="heroLocStatus" class="hero-loc">
+            <i class="fa-solid fa-location-crosshairs text-brand-300"></i>
+            <span id="heroLocText">Share your location to see exact distances</span>
+            <button id="heroShareLoc" class="hero-loc-btn">Share</button>
+          </div>
+        </div>
+
+        <!-- Search -->
+        <div class="search-box">
+          <div class="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_auto] gap-3">
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand-500"></i>
+              <input id="heroLocation" type="text" placeholder="Search college or hostel name in Maisammaguda"
+                list="heroSuggestions" class="search-input" />
+              <datalist id="heroSuggestions"></datalist>
+            </div>
+            <div class="relative">
+              <i
+                class="fa-solid fa-building absolute left-4 top-1/2 -translate-y-1/2 text-brand-500 pointer-events-none"></i>
+              <select id="heroType" class="search-select">
+                <option value="">All Types</option>
+                <option>Boys Hostel</option>
+                <option>Girls Hostel</option>
+              </select>
+              <i
+                class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-navy-300 text-xs pointer-events-none"></i>
+            </div>
+            <button id="heroSearchBtn" class="search-btn">
+              <i class="fa-solid fa-magnifying-glass mr-2"></i>Search Hostels
+            </button>
+          </div>
+
+
+        </div>
+
+        <!-- Stats -->
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num"><span class="counter" data-target="20">0</span>+</div>
+            <div class="hero-stat-label">Verified Hostels</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num"><span class="counter" data-target="10">0</span>+</div>
+            <div class="hero-stat-label">Colleges Nearby</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num"><span class="counter" data-target="12000">0</span>+</div>
+            <div class="hero-stat-label">Students Housed</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num"><span class="counter" data-target="4" data-suffix=".6">0</span></div>
+            <div class="hero-stat-label">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ WHY US ═══════════════ -->
+    
+    <section class="why-section">
+
+      <!-- Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="section-eyebrow">Why Choose Us</span>
+        <h2 class="section-title">Why Students Trust Maisammaguda Hostels</h2>
+        <p class="section-sub">
+          We make finding a hostel simple, honest and stress-free — so you can focus on your studies, not the search.
+        </p>
+      </div>
+
+      <!-- Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <div class="reveal why-card">
+          <span class="why-icon bg-emerald-50 text-emerald-600">
+            <i class="fa-solid fa-circle-check"></i>
+          </span>
+          <h3 class="why-title">100% Verified</h3>
+          <p class="why-desc">
+            Every Boys &amp; Girls hostel in Maisammaguda is physically verified before it goes live.
+          </p>
+        </div>
+
+        <div class="reveal why-card" style="transition-delay:.05s">
+          <span class="why-icon bg-brand-50 text-brand-600">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+          </span>
+          <h3 class="why-title">No Brokerage</h3>
+          <p class="why-desc">Contact owners directly. Zero commission, zero hidden charges.</p>
+        </div>
+
+        <div class="reveal why-card" style="transition-delay:.1s">
+          <span class="why-icon bg-violet-50 text-violet-600">
+            <i class="fa-solid fa-location-crosshairs"></i>
+          </span>
+          <h3 class="why-title">Real Distances</h3>
+          <p class="why-desc">Share your location and see the actual distance to every hostel.</p>
+        </div>
+
+        <div class="reveal why-card" style="transition-delay:.15s">
+          <span class="why-icon bg-rose-50 text-rose-600">
+            <i class="fa-solid fa-bolt"></i>
+          </span>
+          <h3 class="why-title">Instant Contact</h3>
+          <p class="why-desc">Call, WhatsApp or get directions in a single tap.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ HOSTELS IN MAISAMMAGUDA ═══════════════ -->
+    <section class="top-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+
+        <!-- MAIN HEADING -->
+        <div class="text-center mb-14">
+          <span class="section-eyebrow">Explore</span>
+          <h2 class="section-title">Hostels in Maisammaguda</h2>
+          <p class="section-sub">Verified Boys &amp; Girls hostels across every college in the area.</p>
+        </div>
+
+        <!-- ═══ BOYS HOSTELS ═══ -->
+        <div class="mb-16">
+          <div class="flex items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="section-eyebrow" style="color:#3f47e8">Boys Hostels</span>
+              <h3 class="mt-2 text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
+                Boys Hostels in Maisammaguda
+              </h3>
+              <p class="mt-2 text-navy-500 text-sm sm:text-base">Safe &amp; comfortable stays for male students.</p>
+            </div>
+            <a href="hostels.html?gender=Boys"
+              class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-brand-700 hover:text-brand-800 shrink-0">
+              View all <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+          <div id="boysHostels" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"></div>
+
+          <!-- View More Boys -->
+          <div class="mt-10 text-center">
+            <a href="hostels.html?gender=Boys" class="view-more-btn view-more-btn-boys">
+              <span>View More Boys Hostels</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- ═══ GIRLS HOSTELS ═══ -->
+        <div>
+          <div class="flex items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="section-eyebrow" style="color:#ec4899">Girls Hostels</span>
+              <h3 class="mt-2 text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
+                Girls Hostels in Maisammaguda
+              </h3>
+              <p class="mt-2 text-navy-500 text-sm sm:text-base">Secure &amp; homely accommodation for female students.
+              </p>
+            </div>
+            <a href="hostels.html?gender=Girls"
+              class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-brand-700 hover:text-brand-800 shrink-0">
+              View all <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+          <div id="girlsHostels" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6"></div>
+
+          <!-- View More Girls -->
+          <div class="mt-10 text-center">
+            <a href="hostels.html?gender=Girls" class="view-more-btn view-more-btn-girls">
+              <span>View More Girls Hostels</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ═══════════════ OWNER CTA ═══════════════ -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="owner-cta">
+        <div class="owner-cta-blob1"></div>
+        <div class="owner-cta-blob2"></div>
+
+        <div class="relative grid lg:grid-cols-[1.5fr_auto] gap-8 items-center">
+          <div>
+            <h2 class="owner-cta-title">List your hostel in Maisammaguda?</h2>
+            <p class="owner-cta-desc">
+              List your Boys or Girls hostel and reach thousands of students searching for accommodation in the area
+              every day. Free basic listing, verified badge and direct enquiries.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <a href="add-hostel.html" class="owner-cta-btn-primary">
+              <i class="fa-solid fa-plus mr-2 text-xs"></i>List Your Hostel
+            </a>
+            <a href="owner-dashboard.html" class="owner-cta-btn-ghost">Owner Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="footer">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 lg:pt-20 pb-10">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+
+        <div class="lg:col-span-2">
+          <a href="index.html" class="flex items-center gap-2.5">
+            <span
+              class="grid place-items-center w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-glow">
+              <i class="fa-solid fa-bed"></i>
+            </span>
+            <span class="leading-none">
+              <span class="block text-lg font-extrabold text-white tracking-tight">Maisammaguda</span>
+              <span class="block text-xs font-bold tracking-[.18em] text-brand-400 uppercase">Hostels</span>
+            </span>
+          </a>
+          <p class="mt-5 text-sm text-slate-400 leading-relaxed max-w-sm">
+            Find affordable and comfortable accommodation in Maisammaguda. Verified Boys &amp; Girls hostels across
+            every college — with zero brokerage.
+          </p>
+          <div class="flex items-center gap-2.5 mt-6">
+            <a href="#" class="footer-social"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="footer-social"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="footer-social"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="footer-social"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="hostels.html">All Hostels</a></li>
+            <li><a href="hostels.html?gender=Boys">Boys Hostels</a></li>
+            <li><a href="hostels.html?gender=Girls">Girls Hostels</a></li>
+            <li><a href="hostels.html">By College</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">For Owners</h4>
+          <ul class="footer-links">
+            <li><a href="add-hostel.html">List Your Hostel</a></li>
+            <li><a href="login.html">Owner Login</a></li>
+            <li><a href="owner-dashboard.html">Owner Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-7 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-xs text-slate-500">© 2026 Maisammaguda Hostels. All Rights Reserved.</p>
+        <p class="text-xs text-slate-500">Made with <i class="fa-solid fa-heart text-rose-500"></i> in Maisammaguda,
+          Hyderabad</p>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backTop" class="back-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="index.js"></script>
+</body>
+
+</html>

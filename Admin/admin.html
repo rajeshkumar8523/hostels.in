@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Owner Panel — Maisammaguda Hostels</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['"Plus Jakarta Sans"','Inter','system-ui','sans-serif'] },
+        colors: {
+          navy: {50:'#f4f7fb',100:'#e6ecf5',200:'#c8d5e8',300:'#9db2d1',400:'#6b86b0',500:'#4a6794',600:'#39527a',700:'#2c4062',800:'#1d2d47',900:'#0e1b30',950:'#070f1d'},
+          brand:{50:'#eef3ff',100:'#dfe8ff',200:'#c4d3ff',300:'#9fb5ff',400:'#7a8ffc',500:'#5566f6',600:'#3f47e8',700:'#3336cd',800:'#2b2fa6',900:'#282e83'}
+        },
+        boxShadow: {
+          soft:'0 4px 24px -8px rgba(14,27,48,.14)',
+          card:'0 10px 40px -18px rgba(14,27,48,.28)',
+          glow:'0 18px 50px -20px rgba(63,71,232,.55)'
+        }
+      }
+    }
+  }
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="admin.css" />
+</head>
+
+<body class="font-sans antialiased selection:bg-brand-100 selection:text-brand-800">
+
+<!-- ═══════════════ LOGIN GATE ═══════════════ -->
+<div id="loginGate" class="login-gate">
+  <div class="login-gate-card">
+    <a href="../index.html" class="gate-brand">
+      <span class="gate-brand-icon"><i class="fa-solid fa-bed"></i></span>
+      <span class="gate-brand-text">
+        <span class="gate-brand-title">Maisammaguda</span>
+        <span class="gate-brand-sub">Owner Panel</span>
+      </span>
+    </a>
+
+    <h1 class="gate-title">Owner Login Required</h1>
+    <p class="gate-desc">Only registered hostel owners can list or edit properties. Login or create an owner account to continue.</p>
+
+    <div class="gate-actions">
+      <a href="../login.html" class="gate-btn gate-btn-primary">
+        <i class="fa-solid fa-right-to-bracket"></i>Login
+      </a>
+      <a href="../register.html" class="gate-btn gate-btn-ghost">
+        <i class="fa-solid fa-user-plus"></i>Register
+      </a>
+    </div>
+
+    <div class="gate-divider"><span>or</span></div>
+
+    <button id="demoOwnerBtn" class="gate-btn gate-btn-demo">
+      <i class="fa-solid fa-bolt"></i>Try Demo Owner Account
+    </button>
+
+    <p class="gate-note">Demo mode loads instant access with sample data.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ ADMIN APP ═══════════════ -->
+<div id="adminApp" class="admin-app hidden">
+
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <span class="grid place-items-center w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-glow">
+          <i class="fa-solid fa-bed text-sm"></i>
+        </span>
+        <span class="leading-none">
+          <span class="block text-[15px] font-extrabold text-white tracking-tight">Maisammaguda</span>
+          <span class="block text-[10px] font-bold tracking-[.18em] text-brand-400 uppercase">Owner Panel</span>
+        </span>
+      </a>
+      <button id="sidebarClose" class="sidebar-close lg:hidden">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar" id="sidebarAvatar">SN</div>
+      <div class="min-w-0 flex-1">
+        <p class="sidebar-user-name" id="sidebarName">Srinivas Naidu</p>
+        <p class="sidebar-user-role">
+          <span class="sidebar-user-dot"></span>Owner Account
+        </p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="sidebar-nav-label">Menu</p>
+
+      <a href="#hostels" class="sidebar-link active" data-view="hostels">
+        <i class="fa-solid fa-building"></i>
+        <span>My Hostels</span>
+        <span class="sidebar-badge" id="navHostelsCount">0</span>
+      </a>
+      <a href="#add" class="sidebar-link" data-view="add">
+        <i class="fa-solid fa-circle-plus"></i>
+        <span>Add New Hostel</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button id="logoutBtn" class="sidebar-logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ══ -->
+  <div class="admin-main">
+
+    <header class="topbar">
+      <button id="sidebarOpen" class="topbar-burger lg:hidden">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="topbar-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="globalSearch" type="text" placeholder="Search your hostels…" />
+      </div>
+
+      <div class="topbar-actions">
+        <a href="../index.html" target="_blank" class="topbar-icon-btn" title="View public site">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <div class="topbar-user">
+          <div class="topbar-user-avatar" id="topbarAvatar">SN</div>
+          <div class="topbar-user-info">
+            <p class="topbar-user-name" id="topbarName">Srinivas Naidu</p>
+            <p class="topbar-user-email" id="topbarEmail">owner@demo.in</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="adminContent" class="admin-content"></main>
+  </div>
+</div>
+
+<div id="toasts" class="toasts"></div>
+
+<script src="admin.js"></script>
+</body>
+</html>
